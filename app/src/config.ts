@@ -1,7 +1,7 @@
 // "App key" aus der Dropbox App Console (https://www.dropbox.com/developers/apps).
 // Der App key ist nicht geheim – das "App secret" wird NICHT benötigt (PKCE).
 // Dropbox-App „Ralfs BRAIN“ (Einrichtung: docs/ANLEITUNG-Dropbox.md)
-export const DROPBOX_APP_KEY = '';
+export const DROPBOX_APP_KEY = '27uppwlsknq13hj';
 
 // Dateien im App-Ordner Dropbox/Apps/Ralfs BRAIN/
 //   index.json                       alle Einträge + Bild-Versionen + gelöschte (schreiben App und PC)
