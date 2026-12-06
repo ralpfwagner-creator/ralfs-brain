@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# Einträge, Bilder und der OneNote-Export sind privat und gehören nicht ins (öffentliche) Repository
+data/
+import/
+.claude/settings.local.json
+
+# Windows-Starter: wird mit tools/windows.ts gebaut
+windows/*.exe
+windows/*.ico
