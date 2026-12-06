@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="8" y="8" width="496" height="496" rx="88" fill="#0f1b33"/>
+  <rect x="148" y="70" width="248" height="380" rx="24" fill="#f5b21a"/>
+  <rect x="148" y="70" width="56" height="380" rx="24" fill="#d8950c"/>
+  <path d="M120 118 L176 118" fill="none" stroke="#eef1f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 178 L176 178" fill="none" stroke="#eef1f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 238 L176 238" fill="none" stroke="#eef1f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 298 L176 298" fill="none" stroke="#eef1f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 358 L176 358" fill="none" stroke="#eef1f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 418 L176 418" fill="none" stroke="#eef1f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="232" y="182" width="136" height="150" rx="18" fill="#eef1f6"/>
+  <text x="300" y="308" text-anchor="middle" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-weight="700" font-size="130" fill="#0f1b33">R</text>
+</svg>

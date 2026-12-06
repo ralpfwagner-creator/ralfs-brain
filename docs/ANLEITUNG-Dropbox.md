@@ -1,6 +1,6 @@
 # Dropbox einrichten
 
-**Adresse der App:** https://ralpfwagner-creator.github.io/ralfs-brain/ (sobald veröffentlicht)
+**Adresse der App:** https://ralpfwagner-creator.github.io/ralfs-brain/
 
 Die App speichert Einträge, Bilder und Anhänge in deiner Dropbox im Ordner `Dropbox/Apps/Ralfs BRAIN/`.
 Dafür braucht es einmalig eine eigene „Dropbox-App“ – genau wie bei Rezepte, Whisky und ToDo.
