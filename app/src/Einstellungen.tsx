@@ -55,7 +55,7 @@ export function Einstellungen({ fehler, schliessen }: { fehler: string | null; s
           <>
             <p>
               Einträge, Bilder und Anhänge liegen in deiner Dropbox
-              (<code>Apps/Ralfs BRAIN</code>). Nach dem Verbinden sind sie auf jedem Gerät da.
+              (<code>Apps/Ralfs BRAIN App</code>). Nach dem Verbinden sind sie auf jedem Gerät da.
             </p>
             {quelle() === "lokal" && <p className="leise">Ohne Verbindung zeigt die App am PC die Einträge aus dem Projektordner.</p>}
             <div className="knoepfe">

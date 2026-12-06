@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { baueIndex, liesGeloescht, GELOESCHT } from "./index.ts";
 
 // Entsteht, sobald die App zum ersten Mal mit Dropbox verbunden wurde (Name = Name der Dropbox-App)
-export const DROPBOX_APP_ORDNER = process.env.BRAIN_DROPBOX ?? "T:/Cloudspace/Dropbox/Apps/Ralfs BRAIN";
+export const DROPBOX_APP_ORDNER = process.env.BRAIN_DROPBOX ?? "T:/Cloudspace/Dropbox/Apps/Ralfs BRAIN App";
 
 const zeitVon = (p: string) => { try { return JSON.parse(fs.readFileSync(p, "utf8")).geaendert ?? ""; } catch { return ""; } };
 

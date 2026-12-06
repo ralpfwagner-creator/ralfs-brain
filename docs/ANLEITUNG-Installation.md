@@ -2,7 +2,7 @@
 
 **Adresse der App:** https://ralpfwagner-creator.github.io/ralfs-brain/
 
-Die Einträge liegen in deiner Dropbox (`Dropbox/Apps/Ralfs BRAIN/`). Auf einem neuen Gerät:
+Die Einträge liegen in deiner Dropbox (`Dropbox/Apps/Ralfs BRAIN App/`). Auf einem neuen Gerät:
 App installieren, einmal mit Dropbox verbinden, fertig.
 
 ## iPhone und iPad

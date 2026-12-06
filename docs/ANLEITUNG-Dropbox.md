@@ -2,7 +2,7 @@
 
 **Adresse der App:** https://ralpfwagner-creator.github.io/ralfs-brain/
 
-Die App speichert Einträge, Bilder und Anhänge in deiner Dropbox im Ordner `Dropbox/Apps/Ralfs BRAIN/`.
+Die App speichert Einträge, Bilder und Anhänge in deiner Dropbox im Ordner `Dropbox/Apps/Ralfs BRAIN App/`.
 Dafür braucht es einmalig eine eigene „Dropbox-App“ – genau wie bei Rezepte, Whisky und ToDo.
 
 ## 1. Dropbox-App anlegen (einmalig, ca. 3 Minuten)
@@ -24,7 +24,7 @@ Dafür braucht es einmalig eine eigene „Dropbox-App“ – genau wie bei Rezep
 ## 2. Verbinden und Einträge hochladen
 
 1. App öffnen → oben rechts auf die Statusanzeige (⚙) → **„Mit Dropbox verbinden“** → **„Zulassen“**.
-   Dropbox legt dabei den Ordner `Apps/Ralfs BRAIN` an.
+   Dropbox legt dabei den Ordner `Apps/Ralfs BRAIN App` an.
 2. Am PC: `npm run nach-dropbox` kopiert alle Einträge und Bilder in diesen Ordner; der Dropbox-Client lädt sie hoch.
 
 ## Gut zu wissen
