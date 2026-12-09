@@ -3,6 +3,9 @@ import { DROPBOX_APP_KEY } from './config.ts';
 
 export class ConflictError extends Error {}
 
+// Browser bitten, Anmeldung und Zwischenspeicher dieser Seite nie selbst aufzuräumen
+void navigator.storage?.persist?.().catch(() => false);
+
 const b64url = (bytes: Uint8Array) => {
   let s = '';
   bytes.forEach((b) => (s += String.fromCharCode(b)));
@@ -82,21 +85,40 @@ function konto(APP_KEY: string, prefix: string) {
     Object.values(LS).forEach((k) => localStorage.removeItem(k));
   }
 
+  // Nur eine Erneuerung gleichzeitig: beim Start fragen viele Bilder und Dateien auf einmal nach dem Token
+  let erneuerung: Promise<string> | null = null;
+
   async function token(force = false): Promise<string> {
     const access = localStorage.getItem(LS.access);
     const exp = Number(localStorage.getItem(LS.exp) ?? 0);
     if (!force && access && Date.now() < exp - 60_000) return access;
+    if (!erneuerung) erneuerung = erneuern().finally(() => { erneuerung = null; });
+    return erneuerung;
+  }
+
+  // Die Anmeldung wird nur gelöscht, wenn Dropbox den Schlüssel ausdrücklich ablehnt (widerrufen).
+  // Bei allem anderen (kein Netz nach dem Neustart, Dropbox überlastet …) bleibt die Verbindung bestehen.
+  async function erneuern(): Promise<string> {
     const refresh = localStorage.getItem(LS.refresh);
     if (!refresh) throw new Error('Nicht mit Dropbox verbunden.');
-    const r = await fetch('https://api.dropboxapi.com/oauth2/token', {
-      method: 'POST',
-      body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refresh, client_id: APP_KEY }),
-    });
-    if (r.status === 400 || r.status === 401) {
-      clearTokens();
-      throw new Error('Dropbox-Verbindung ist abgelaufen – bitte neu verbinden.');
+    let r: Response;
+    try {
+      r = await fetch('https://api.dropboxapi.com/oauth2/token', {
+        method: 'POST',
+        body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refresh, client_id: APP_KEY }),
+      });
+    } catch {
+      throw new Error('Dropbox ist gerade nicht erreichbar – die Verbindung bleibt bestehen.');
     }
-    if (!r.ok) throw new Error('Dropbox: ' + r.status);
+    if (!r.ok) {
+      const text = await r.text().catch(() => '');
+      localStorage.setItem(`${prefix}.fehler`, new Date().toISOString() + ' ' + r.status + ' ' + text.slice(0, 300));
+      if (text.includes('invalid_grant') && localStorage.getItem(LS.refresh) === refresh) {
+        clearTokens();
+        throw new Error('Dropbox hat die Verbindung aufgehoben – bitte neu verbinden.');
+      }
+      throw new Error('Dropbox: ' + r.status + ' – die Verbindung bleibt bestehen, nächster Versuch beim nächsten Abgleich.');
+    }
     const t = await r.json();
     saveTokens(t);
     return t.access_token;
