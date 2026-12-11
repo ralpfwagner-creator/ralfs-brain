@@ -13,6 +13,7 @@ export const THEMEN: Record<string, ThemaInfo> = {
   "Gedichte": { farbe: "#8e3b6e", zeichen: "✒" },
   "Autos": { farbe: "#b2412b", zeichen: "🚗" },
   "Restaurants": { farbe: "#a8721a", zeichen: "🍽" },
+  "Witze": { farbe: "#c2662d", zeichen: "😄" },
 };
 
 const WEITERE = ["#5b6b2e", "#6a4c93", "#1f7a8c", "#9c4f2e", "#47607a", "#7a5c3e"];
