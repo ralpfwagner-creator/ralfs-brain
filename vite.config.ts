@@ -75,6 +75,10 @@ export default defineConfig({
     lokaleDaten(),
     VitePWA({
       registerType: "autoUpdate",
+      // eigener Service Worker (app/sw.ts) mit Selbstheilung der Offline-Kopie
+      strategies: "injectManifest",
+      srcDir: ".",
+      filename: "sw.ts",
       includeAssets: ["favicon.svg", "apple-touch-icon.png"],
       manifest: {
         name: "Ralfs Brain",
@@ -91,7 +95,6 @@ export default defineConfig({
           { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { navigateFallbackDenylist: [/^\/daten\//] },
     }),
   ],
 });
